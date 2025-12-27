@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Treinamento - Mayara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">PROGRAMA DE TREINAMENTO</div>
+                    <div class="client-name">Mayara Kolicheski Lages</div>
+                </div>
+                <div class="trainer-info">
+                    <div>Instrutor: Marcelo B Lages</div>
+                    <div id="current-date"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Informações Pessoais -->
+        <div class="card">
+            <div class="card-title">
+                <div style="display: flex; align-items: center;">
+                    <i class="fas fa-user-circle"></i> Informações Pessoais
+                </div>
+                <button class="edit-btn" onclick="openEditPersonalInfo()">
+                    <i class="fas fa-edit"></i> Editar
+                </button>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Idade:</span>
+                    <span class="info-value editable-field" onclick="editField('age', 'Idade', '19')" id="age-display">19 anos</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sexo:</span>
+                    <span class="info-value editable-field" onclick="editField('gender', 'Sexo', 'Feminino')" id="gender-display">Feminino</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Altura:</span>
+                    <span class="info-value editable-field" onclick="editField('height', 'Altura (m)', '1.67')" id="height-display">1.67 m</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Peso:</span>
+                    <span class="info-value editable-field" onclick="editField('weight', 'Peso (kg)', '52')" id="weight-display">52 kg</span>
+                </div>
+            </div>
+            
+            <div class="imc-info">
+                <div class="imc-value" id="imc-value">IMC: 18.66</div>
+                <div class="imc-goal">Meta de IMC: 22</div>
+            </div>
+        </div>
+        
+        <!-- Programa de Treinamento -->
+        <div class="card">
+            <div class="card-title">
+                <div style="display: flex; align-items: center;">
+                    <i class="fas fa-dumbbell"></i> Programa de Treinamento
+                    <span class="status-badge status-active">ATIVO</span>
+                </div>
+                <button class="edit-btn" onclick="openEditWorkout()">
+                    <i class="fas fa-edit"></i> Editar Treino
+                </button>
+            </div>
+            
+            <div class="highlight">
+                <i class="fas fa-info-circle"></i> Frequência: Segunda, Terça, Quarta, Quinta, Sexta e Sábado
+            </div>
+            
+            <!-- Segunda e Quinta - Força -->
+            <div class="workout-day">
+                <div class="day-title">
+                    <i class="fas fa-calendar-day"></i> Segunda-feira & Quinta-feira - Treino de Força
+                </div>
+                <table class="exercise-table" id="monday-table">
+                    <thead>
+                        <tr>
+                            <th>Exercício</th>
+                            <th>Repetições</th>
+                            <th>Séries</th>
+                            <th>Peso (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monday-exercises">
+                        <!-- Os exercícios serão carregados pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Terça e Sexta - Força -->
+            <div class="workout-day">
+                <div class="day-title">
+                    <i class="fas fa-calendar-day"></i> Terça-feira & Sexta-feira - Treino de Força
+                </div>
+                <table class="exercise-table" id="tuesday-table">
+                    <thead>
+                        <tr>
+                            <th>Exercício</th>
+                            <th>Repetições</th>
+                            <th>Séries</th>
+                            <th>Peso (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tuesday-exercises">
+                        <!-- Os exercícios serão carregados pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Quarta e Sábado - Força -->
+            <div class="workout-day">
+                <div class="day-title">
+                    <i class="fas fa-calendar-day"></i> Quarta-feira & Sábado - Treino de Força
+                </div>
+                <table class="exercise-table" id="wednesday-table">
+                    <thead>
+                        <tr>
+                            <th>Exercício</th>
+                            <th>Repetições</th>
+                            <th>Séries</th>
+                            <th>Peso (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wednesday-exercises">
+                        <!-- Os exercícios serão carregados pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <button class="save-all-btn" onclick="saveAllWorkouts()">
+                <i class="fas fa-save"></i> Salvar Todas as Alterações
+            </button>
+        </div>
+        
+        <!-- Acompanhamento -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-chart-line"></i> Acompanhamento do Programa
+            </div>
+            
+            <div class="highlight">
+                <i class="fas fa-clipboard-check"></i> <strong>Semana 1:</strong> <span id="week-dates"></span>
+            </div>
+            
+            <div class="tracking-section">
+                <div class="tracking-title">
+                    <i class="fas fa-tasks"></i> Instruções de Acompanhamento
+                </div>
+                <p style="font-size: 14px; color: #555; margin-bottom: 10px;">
+                    Preencha os dados reais de exercícios sugeridos e encontre a diferença/desvio nos parâmetros repetições e peso para agendar o programa da próxima semana.
+                </p>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c;"></div>
+                        <span>Repetições conforme sugerido</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #f39c12;"></div>
+                        <span>Peso conforme sugerido</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #27ae60;"></div>
+                        <span>Diferença entre reais e sugeridos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-add-week" onclick="addTrackingWeek()">
+                <i class="fas fa-plus-circle"></i> Adicionar Semana de Acompanhamento
+            </button>
+            
+            <!-- Ações de Dados -->
+            <div class="data-actions">
+                <button class="data-btn export-btn" onclick="exportData()">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button class="data-btn import-btn" onclick="importData()">
+                    <i class="fas fa-upload"></i> Importar
+                </button>
+                <button class="data-btn reset-btn" onclick="resetData()">
+                    <i class="fas fa-redo"></i> Resetar
+                </button>
+            </div>
+            
+            <p style="font-size: 12px; color: #777; margin-top: 15px; text-align: center;">
+                <i class="fas fa-info-circle"></i> Todos os dados são salvos automaticamente no seu navegador
+            </p>
+        </div>
+        
+        <div class="footer-note">
+            <p>Programa de treinamento de condicionamento físico</p>
+            <p style="margin-top: 5px;">Desenvolvido por Marcelo B Lages para Mayara Kolicheski Lages</p>
+            <p style="margin-top: 5px; font-size: 11px;">Versão 3.0 - Sistema de armazenamento local melhorado</p>
+        </div>
+    </div>
+    
+    <!-- Modais -->
+    <div class="modal" id="editPersonalInfoModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Editar Informações Pessoais</h2>
+            <div class="form-group">
+                <label class="form-label" for="edit-age">Idade:</label>
+                <input type="number" id="edit-age" class="form-input" min="10" max="100" step="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-gender">Sexo:</label>
+                <select id="edit-gender" class="form-input">
+                    <option value="Feminino">Feminino</option>
+                    <option value="Masculino">Masculino</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-height">Altura (m):</label>
+                <input type="number" id="edit-height" class="form-input" min="1.00" max="2.50" step="0.01">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-weight">Peso (kg):</label>
+                <input type="number" id="edit-weight" class="form-input" min="30" max="200" step="0.1">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal('editPersonalInfoModal')">Cancelar</button>
+                <button class="btn-save" onclick="savePersonalInfo()">Salvar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="exerciseModal">
+        <div class="exercise-modal-content">
+            <h2 class="modal-title" id="exercise-modal-title">Exercício</h2>
+            <div class="exercise-image" id="exercise-image">
+                <div class="exercise-placeholder" id="exercise-placeholder">
+                    <i class="fas fa-running" style="font-size: 48px; margin-bottom: 10px; color: #ccc;"></i>
+                    <div>Nenhuma imagem disponível para este exercício</div>
+                    <div style="font-size: 12px; margin-top: 5px;">Adicione uma imagem ou GIF editando o exercício</div>
+                </div>
+                <img class="exercise-gif" id="exercise-gif" style="display: none;" alt="Demonstração do exercício">
+            </div>
+            <div class="exercise-details" id="exercise-details">
+                <!-- Detalhes serão preenchidos pelo JavaScript -->
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal('exerciseModal')">Fechar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="editWorkoutModal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="edit-workout-title">Editar Exercício</h2>
+            <div class="form-group">
+                <label class="form-label" for="edit-exercise-name">Nome do Exercício:</label>
+                <input type="text" id="edit-exercise-name" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-exercise-reps">Repetições:</label>
+                <input type="text" id="edit-exercise-reps" class="form-input" placeholder="ex: 10-12">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-exercise-sets">Séries:</label>
+                <input type="number" id="edit-exercise-sets" class="form-input" min="1" max="10">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="edit-exercise-weight">Peso (kg):</label>
+                <input type="number" id="edit-exercise-weight" class="form-input" min="0" max="200" step="0.5">
+            </div>
+            
+            <!-- Seção para adicionar imagem -->
+            <div class="form-group image-source-section">
+                <label class="form-label">Imagem do Exercício:</label>
+                
+                <div class="image-options">
+                    <button type="button" class="image-option-btn active" id="urlOptionBtn" onclick="selectImageOption('url')">
+                        <i class="fas fa-link"></i> 
+                        <span>URL</span>
+                    </button>
+                    <button type="button" class="image-option-btn" id="uploadOptionBtn" onclick="selectImageOption('upload')">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload</span>
+                    </button>
+                    <button type="button" class="image-option-btn" id="noneOptionBtn" onclick="selectImageOption('none')">
+                        <i class="fas fa-times"></i>
+                        <span>Nenhuma</span>
+                    </button>
+                </div>
+                
+                <!-- Opção 1: URL -->
+                <div id="urlSection" style="display: block;">
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label class="form-label" for="edit-exercise-image">URL da Imagem/GIF:</label>
+                        <input type="text" id="edit-exercise-image" class="form-input" placeholder="https://exemplo.com/exercicio.gif">
+                        <small style="color: #777; font-size: 12px;">Cole a URL de uma imagem ou GIF</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Exemplos de URLs para testar:</label>
+                        <div class="sample-images">
+                            <div class="sample-images-title">Clique em um GIF para usar:</div>
+                            <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" class="sample-image" onclick="useSampleImage(this.src)" alt="Agachamento">
+                            <img src="https://media.giphy.com/media/3o7TKsQ8gTp3WqXqXq/giphy.gif" class="sample-image" onclick="useSampleImage(this.src)" alt="Flexão">
+                            <img src="https://media.giphy.com/media/26ufjJgVk48f8x0J2/giphy.gif" class="sample-image" onclick="useSampleImage(this.src)" alt="Levantamento">
+                            <img src="https://media.giphy.com/media/xT5LMHxhOfscxPfIfm/giphy.gif" class="sample-image" onclick="useSampleImage(this.src)" alt="Rosca">
+                        </div>
+                    </div>
+                    
+                    <div id="urlPreviewContainer" class="image-preview-container" style="display: none;">
+                        <img id="urlPreview" class="image-preview" alt="Pré-visualização">
+                        <button type="button" class="remove-image-btn" onclick="removeUrlPreview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <button type="button" class="btn-save" style="margin-top: 10px; padding: 8px; width: 100%;" onclick="previewUrlImage()">
+                        <i class="fas fa-eye"></i> Visualizar URL
+                    </button>
+                </div>
+                
+                <!-- Opção 2: Upload -->
+                <div id="uploadSection" style="display: none;">
+                    <div class="image-upload-container" id="uploadArea" 
+                         onclick="document.getElementById('fileInput').click()"
+                         ondragover="handleDragOver(event)"
+                         ondragleave="handleDragLeave(event)"
+                         ondrop="handleDrop(event)">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">Clique ou arraste uma imagem</div>
+                        <div class="upload-subtext">JPG, PNG ou GIF (máx. 5MB)</div>
+                        <input type="file" id="fileInput" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                    </div>
+                    
+                    <div id="uploadPreviewContainer" class="image-preview-container" style="display: none;">
+                        <img id="uploadPreview" class="image-preview" alt="Pré-visualização do upload">
+                        <button type="button" class="remove-image-btn" onclick="removeUploadPreview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Opção 3: Sem imagem -->
+                <div id="noneSection" style="display: none; text-align: center; padding: 20px; color: #666;">
+                    <i class="fas fa-image" style="font-size: 40px; margin-bottom: 10px; color: #ccc;"></i>
+                    <div>Nenhuma imagem será usada para este exercício</div>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal('editWorkoutModal')">Cancelar</button>
+                <button class="btn-save" onclick="saveExerciseEdit()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/workout-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
